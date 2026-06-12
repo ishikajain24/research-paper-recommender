@@ -1,0 +1,3 @@
+# This file keeps the models/ folder tracked by git.
+# Actual model files (FAISS index, embeddings) are gitignored — too large for GitHub.
+# After cloning, run: python scripts/build_index.py

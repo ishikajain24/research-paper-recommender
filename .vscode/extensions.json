@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.black-formatter",
+    "ms-python.flake8",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "donjayamanne.githistory",
+    "eamodio.gitlens",
+    "GitHub.vscode-pull-request-github",
+    "rangav.vscode-thunder-client",
+    "ms-azuretools.vscode-docker"
+  ]
+}
