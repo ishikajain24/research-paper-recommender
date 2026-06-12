@@ -9,7 +9,13 @@ dist/
 build/
 *.egg
 .eggs/
-
+venv/
+__pycache__/
+*.pyc
+.env
+data/
+.faiss/
+.vscode/
 # Virtual environments
 venv/
 env/
