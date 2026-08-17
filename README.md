@@ -29,7 +29,7 @@ Type "attention mechanism in transformers" and it finds papers about "self-atten
 
 ## 🧠 ML Architecture
 
-```
+```text
 User Query
     │
     ▼
@@ -56,73 +56,71 @@ User Query
     │  Top-K ranked │
     │    results    │
     └───────────────┘
-
+```
 
 ## 📁 Project Structure
 
-```
+```text
 arxiv-recommender/
 │
-├── backend/                    # FastAPI application
+├── backend/                         # FastAPI application
 │   ├── __init__.py
-│   ├── main.py                 # App entry point, startup/shutdown lifecycle
-│   ├── config.py               # ALL constants and file paths (single source of truth)
+│   ├── main.py                      # App entry point, startup/shutdown lifecycle
+│   ├── config.py                    # ALL constants and file paths
 │   │
-│   ├── api/                    # HTTP layer
+│   ├── api/                         # HTTP layer
 │   │   ├── __init__.py
-│   │   ├── routes.py           # All REST endpoints (/search, /recommend, /paper, /health)
-│   │   └── dependencies.py     # FastAPI dependency injection (singleton resources)
+│   │   ├── routes.py                # REST endpoints
+│   │   └── dependencies.py          # FastAPI dependency injection
 │   │
-│   ├── core/                   # ML engine (pure logic, no HTTP)
+│   ├── core/                        # ML engine — pure logic, no HTTP
 │   │   ├── __init__.py
-│   │   ├── embedder.py         # SBERT wrapper — encodes text → 384-d vectors
-│   │   ├── indexer.py          # FAISS index — build / save / load / search
-│   │   └── retriever.py        # Hybrid FAISS + BM25 retrieval logic
+│   │   ├── embedder.py              # SBERT: text → 384-d vectors
+│   │   ├── indexer.py               # FAISS build / save / load / search
+│   │   └── retriever.py             # Hybrid FAISS + BM25 retrieval
 │   │
-│   ├── models/                 # Data models
+│   ├── models/                      # Data models
 │   │   ├── __init__.py
-│   │   └── paper.py            # SQLAlchemy ORM + Pydantic API schemas
+│   │   └── paper.py                 # SQLAlchemy ORM + Pydantic schemas
 │   │
-│   └── utils/                  # Utilities
+│   └── utils/                       # Utilities
 │       ├── __init__.py
-│       └── arxiv_client.py     # arXiv API client (fetch + parse XML)
+│       └── arxiv_client.py           # arXiv API client
 │
 ├── frontend/
-│   └── app.py                  # Streamlit dashboard (full UI)
+│   └── app.py                       # Streamlit dashboard
 │
 ├── scripts/
-│   ├── ingest.py               # Pipeline step 1: fetch papers → SQLite + JSON
-│   └── build_index.py          # Pipeline step 2: embeddings → FAISS index
+│   ├── ingest.py                    # Step 1: fetch papers → SQLite + JSON
+│   └── build_index.py               # Step 2: embeddings → FAISS index
 │
-├── data/                       # Generated — gitignored
+├── data/                            # Generated — gitignored
 │   ├── .gitkeep
-│   ├── papers.json             # Raw paper data (after ingest)
-│   └── papers.db               # SQLite database (after ingest)
+│   ├── papers.json                  # Raw paper data
+│   └── papers.db                    # SQLite database
 │
-├── models/                     # Generated — gitignored
+├── models/                          # Generated — gitignored
 │   ├── .gitkeep
-│   ├── papers.faiss            # FAISS index (after build_index)
-│   ├── embeddings.npy          # Numpy embedding matrix (after build_index)
-│   └── metadata.pkl            # Paper metadata map (after build_index)
+│   ├── papers.faiss                 # FAISS vector index
+│   ├── embeddings.npy               # Numpy embedding matrix
+│   └── metadata.pkl                 # Paper metadata
 │
-├── notebooks/                  # Jupyter notebooks for exploration
+├── notebooks/                       # Jupyter notebooks
 │
 ├── .github/
 │   └── workflows/
-│       └── ci.yml              # GitHub Actions CI (lint + test)
+│       └── ci.yml                   # GitHub Actions CI
 │
 ├── .vscode/
-│   ├── settings.json           # Python interpreter, formatter config
-│   ├── launch.json             # Debug configs for FastAPI + Streamlit
-│   └── extensions.json         # Recommended VS Code extensions
+│   ├── settings.json                # VS Code settings
+│   ├── launch.json                  # Debug configurations
+│   └── extensions.json              # Recommended extensions
 │
-├── .env.example                # Environment variable template
-├── .gitignore                  # Excludes data/, models/, venv/, .env
-├── Dockerfile                  # Container deployment
-└── requirements.txt            # All Python dependencies (pinned)
+├── .env.example                     # Environment variable template
+├── .gitignore                       # Git ignore rules
+├── Dockerfile                       # Container configuration
+└── requirements.txt                 # Python dependencies
 ```
-
-
 
 ## 🎓 ML Concepts Covered 
 
@@ -156,7 +154,3 @@ arxiv-recommender/
 
 ---
 
-
-## 📝 License
-
-MIT — free to use, modify, and include in your portfolio.
